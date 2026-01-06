@@ -12,7 +12,7 @@ Projeyi bilgisayarınıza indirdikten sonra aşağıdaki adımları takip ederek
 
 ### 1. Projeyi Klonlayın
 ```
-git clone <SENIN_GITHUB_LINKIN_BURAYA>
+git clone https://github.com/devOzdemir/banka-veri-akis-testi.git
 cd <PROJE_KLASORU>
 ```
 
