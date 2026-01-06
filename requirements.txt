@@ -1,0 +1,6 @@
+# Testing Framework (Industry Standard for Python)
+pytest==7.4.3
+# Optional: Code Formatting (To keep code clean)
+black==23.9.1
+customtkinter==5.2.1
+packaging

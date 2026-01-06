@@ -1,0 +1,20 @@
+# Python Derleme Dosyaları
+__pycache__/
+*.py[cod]
+
+# Sanal Ortam (Arkadaşlarının kendi env'i olacak)
+venv/
+env/
+.venv/
+
+# Veritabanı (Otomatik oluşacak, yükleme)
+*.db
+*.sqlite3
+
+# Loglar ve Raporlar (Otomatik oluşacak)
+*.log
+concurrency_report.txt
+
+# Sistem Dosyaları (Mac/Windows gereksiz dosyaları)
+.DS_Store
+Thumbs.db
