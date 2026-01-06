@@ -13,6 +13,7 @@ env/
 
 # Loglar ve Raporlar (Otomatik oluşacak)
 *.log
+FINAL_REPORT.txt
 concurrency_report.txt
 
 # Sistem Dosyaları (Mac/Windows gereksiz dosyaları)

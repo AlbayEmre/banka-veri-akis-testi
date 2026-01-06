@@ -1,0 +1,675 @@
+[
+    {
+        "file": "app.py",
+        "timestamp": "2026-01-06 23:22:02",
+        "data": [
+            {
+                "function": "__init__",
+                "lineno": 14,
+                "anomalies": {
+                    "unused": []
+                },
+                "__analiz_notu": "",
+                "parameters": [],
+                "inputs": [
+                    "app_config",
+                    "theme_settings"
+                ],
+                "processing": [
+                    "window_geometry",
+                    "default_font",
+                    "icon_path"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "app_config",
+                        "theme_settings"
+                    ],
+                    "proc": [
+                        "window_geometry",
+                        "default_font",
+                        "icon_path"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "clear_screen",
+                "lineno": 25,
+                "anomalies": {
+                    "unused": []
+                },
+                "__analiz_notu": "",
+                "parameters": [],
+                "inputs": [
+                    "screen_id",
+                    "previous_screen_state"
+                ],
+                "processing": [
+                    "widget_layout",
+                    "bg_color",
+                    "render_queue"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "screen_id",
+                        "previous_screen_state"
+                    ],
+                    "proc": [
+                        "widget_layout",
+                        "bg_color",
+                        "render_queue"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "show_login_screen",
+                "lineno": 30,
+                "anomalies": {
+                    "unused": []
+                },
+                "__analiz_notu": "",
+                "parameters": [],
+                "inputs": [
+                    "screen_id",
+                    "previous_screen_state"
+                ],
+                "processing": [
+                    "frame"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "screen_id",
+                        "previous_screen_state"
+                    ],
+                    "proc": [
+                        "frame"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "verify_login",
+                "lineno": 44,
+                "anomalies": {
+                    "unused": [
+                        "is_locked",
+                        "client_ip"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'is_locked' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [],
+                "inputs": [
+                    "context_data",
+                    "session_id"
+                ],
+                "processing": [
+                    "user",
+                    "pwd",
+                    "client_ip",
+                    "login_attempt_count",
+                    "is_locked",
+                    "max_attempts"
+                ],
+                "outputs": [
+                    "is_valid (bool)"
+                ],
+                "map": {
+                    "in": [
+                        "context_data",
+                        "session_id"
+                    ],
+                    "proc": [
+                        "user",
+                        "pwd",
+                        "client_ip",
+                        "login_attempt_count",
+                        "is_locked",
+                        "max_attempts"
+                    ],
+                    "out": [
+                        "is_valid (bool)"
+                    ]
+                }
+            },
+            {
+                "function": "show_dashboard",
+                "lineno": 66,
+                "anomalies": {
+                    "unused": []
+                },
+                "__analiz_notu": "",
+                "parameters": [],
+                "inputs": [
+                    "context_data",
+                    "session_id"
+                ],
+                "processing": [
+                    "content",
+                    "switch_frame",
+                    "header"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "context_data",
+                        "session_id"
+                    ],
+                    "proc": [
+                        "content",
+                        "switch_frame",
+                        "header"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "update_security_status",
+                "lineno": 100,
+                "anomalies": {
+                    "unused": []
+                },
+                "__analiz_notu": "",
+                "parameters": [],
+                "inputs": [
+                    "security_context",
+                    "user_permissions"
+                ],
+                "processing": [
+                    "status"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "security_context",
+                        "user_permissions"
+                    ],
+                    "proc": [
+                        "status"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "refresh_balance",
+                "lineno": 109,
+                "anomalies": {
+                    "unused": [
+                        "change_percentage"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'change_percentage' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [],
+                "inputs": [
+                    "context_data",
+                    "session_id"
+                ],
+                "processing": [
+                    "balance_change",
+                    "bal",
+                    "change_percentage",
+                    "previous_balance"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "context_data",
+                        "session_id"
+                    ],
+                    "proc": [
+                        "balance_change",
+                        "bal",
+                        "change_percentage",
+                        "previous_balance"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "gui_deposit",
+                "lineno": 122,
+                "anomalies": {
+                    "unused": [
+                        "transaction_time",
+                        "is_below_minimum",
+                        "transaction_id",
+                        "is_large_transaction"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'transaction_time' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [],
+                "inputs": [
+                    "context_data",
+                    "session_id"
+                ],
+                "processing": [
+                    "transaction_time",
+                    "is_large_transaction",
+                    "dialog",
+                    "transaction_id",
+                    "amount_str",
+                    "amount",
+                    "min_deposit",
+                    "is_below_minimum",
+                    "warning_threshold"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "context_data",
+                        "session_id"
+                    ],
+                    "proc": [
+                        "transaction_time",
+                        "is_large_transaction",
+                        "dialog",
+                        "transaction_id",
+                        "amount_str",
+                        "amount",
+                        "min_deposit",
+                        "is_below_minimum",
+                        "warning_threshold"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "gui_withdraw",
+                "lineno": 172,
+                "anomalies": {
+                    "unused": [
+                        "net_amount",
+                        "is_high_ratio",
+                        "remaining_limit",
+                        "is_risky"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'net_amount' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [],
+                "inputs": [
+                    "context_data",
+                    "session_id"
+                ],
+                "processing": [
+                    "daily_withdrawal_limit",
+                    "todays_total_withdrawal",
+                    "commission_rate",
+                    "current_bal",
+                    "is_high_ratio",
+                    "success",
+                    "is_risky",
+                    "dialog",
+                    "net_amount",
+                    "remaining_limit",
+                    "withdrawal_ratio",
+                    "amount_str",
+                    "amount",
+                    "commission_fee",
+                    "risk_score"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "context_data",
+                        "session_id"
+                    ],
+                    "proc": [
+                        "daily_withdrawal_limit",
+                        "todays_total_withdrawal",
+                        "commission_rate",
+                        "current_bal",
+                        "is_high_ratio",
+                        "success",
+                        "is_risky",
+                        "dialog",
+                        "net_amount",
+                        "remaining_limit",
+                        "withdrawal_ratio",
+                        "amount_str",
+                        "amount",
+                        "commission_fee",
+                        "risk_score"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "file": "db_helper.py",
+        "timestamp": "2026-01-06 23:22:02",
+        "data": [
+            {
+                "function": "init_db",
+                "lineno": 15,
+                "anomalies": {
+                    "unused": [
+                        "max_connections",
+                        "debug_mode",
+                        "db_version"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'max_connections' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [],
+                "inputs": [
+                    "app_config",
+                    "theme_settings"
+                ],
+                "processing": [
+                    "cursor",
+                    "db_version",
+                    "max_connections",
+                    "debug_mode",
+                    "conn"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "app_config",
+                        "theme_settings"
+                    ],
+                    "proc": [
+                        "cursor",
+                        "db_version",
+                        "max_connections",
+                        "debug_mode",
+                        "conn"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "get_balance",
+                "lineno": 42,
+                "anomalies": {
+                    "unused": [
+                        "cache_key",
+                        "hashed_password",
+                        "security_token",
+                        "query_count",
+                        "query_timestamp"
+                    ]
+                },
+                "__analiz_notu": "[KRİTİK HATA] 'hashed_password' değişkeni hesaplanmış (Definition) ancak kullanılmamış (Use yok). Ciddi güvenlik veya finansal risk içeriyor!",
+                "parameters": [
+                    "username"
+                ],
+                "inputs": [
+                    "username"
+                ],
+                "processing": [
+                    "cache_key",
+                    "res",
+                    "security_token",
+                    "user",
+                    "hashed_password",
+                    "cursor",
+                    "query_timestamp",
+                    "query_count",
+                    "conn"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "username"
+                    ],
+                    "proc": [
+                        "cache_key",
+                        "res",
+                        "security_token",
+                        "user",
+                        "hashed_password",
+                        "cursor",
+                        "query_timestamp",
+                        "query_count",
+                        "conn"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            },
+            {
+                "function": "verify_user",
+                "lineno": 61,
+                "anomalies": {
+                    "unused": [
+                        "security_token",
+                        "hashed_password"
+                    ]
+                },
+                "__analiz_notu": "[KRİTİK HATA] 'security_token' değişkeni hesaplanmış (Definition) ancak kullanılmamış (Use yok). Ciddi güvenlik veya finansal risk içeriyor!",
+                "parameters": [
+                    "username",
+                    "password"
+                ],
+                "inputs": [
+                    "username",
+                    "password"
+                ],
+                "processing": [
+                    "user",
+                    "hashed_password",
+                    "cursor",
+                    "security_token",
+                    "conn"
+                ],
+                "outputs": [
+                    "is_valid (bool)"
+                ],
+                "map": {
+                    "in": [
+                        "username",
+                        "password"
+                    ],
+                    "proc": [
+                        "user",
+                        "hashed_password",
+                        "cursor",
+                        "security_token",
+                        "conn"
+                    ],
+                    "out": [
+                        "is_valid (bool)"
+                    ]
+                }
+            },
+            {
+                "function": "withdraw_vulnerable",
+                "lineno": 81,
+                "anomalies": {
+                    "unused": [
+                        "is_suspicious",
+                        "risk_level",
+                        "fraud_score",
+                        "commission_amount",
+                        "audit_record"
+                    ]
+                },
+                "__analiz_notu": "[TEMİZ] Fonksiyon veri akışı ve state yönetimi yapıyor.",
+                "parameters": [
+                    "username",
+                    "amount"
+                ],
+                "inputs": [
+                    "username",
+                    "amount"
+                ],
+                "processing": [
+                    "commission_rate",
+                    "is_suspicious",
+                    "risk_level",
+                    "new_balance",
+                    "current_balance",
+                    "fraud_score",
+                    "commission_amount",
+                    "cursor",
+                    "audit_record",
+                    "conn"
+                ],
+                "outputs": [
+                    "True"
+                ],
+                "map": {
+                    "in": [
+                        "username",
+                        "amount"
+                    ],
+                    "proc": [
+                        "commission_rate",
+                        "is_suspicious",
+                        "risk_level",
+                        "new_balance",
+                        "current_balance",
+                        "fraud_score",
+                        "commission_amount",
+                        "cursor",
+                        "audit_record",
+                        "conn"
+                    ],
+                    "out": [
+                        "True"
+                    ]
+                }
+            },
+            {
+                "function": "withdraw_safe",
+                "lineno": 123,
+                "anomalies": {
+                    "unused": [
+                        "net_deposit",
+                        "temp_val"
+                    ]
+                },
+                "__analiz_notu": "[TEMİZ] Fonksiyon veri akışı ve state yönetimi yapıyor.",
+                "parameters": [
+                    "username",
+                    "amount"
+                ],
+                "inputs": [
+                    "username",
+                    "amount"
+                ],
+                "processing": [
+                    "net_deposit",
+                    "tax_deduction",
+                    "process_loop_count",
+                    "cursor",
+                    "temp_val",
+                    "conn"
+                ],
+                "outputs": [
+                    "False",
+                    "True"
+                ],
+                "map": {
+                    "in": [
+                        "username",
+                        "amount"
+                    ],
+                    "proc": [
+                        "net_deposit",
+                        "tax_deduction",
+                        "process_loop_count",
+                        "cursor",
+                        "temp_val",
+                        "conn"
+                    ],
+                    "out": [
+                        "False",
+                        "True"
+                    ]
+                }
+            },
+            {
+                "function": "deposit_money",
+                "lineno": 154,
+                "anomalies": {
+                    "unused": [
+                        "net_deposit",
+                        "temp_val"
+                    ]
+                },
+                "__analiz_notu": "[HATA] 'net_deposit' değişkeni hesaplanmış ama hiçbir yerde kullanılmamış (No Use). Gereksiz işlem ve kaynak tüketimi.",
+                "parameters": [
+                    "username",
+                    "amount"
+                ],
+                "inputs": [
+                    "username",
+                    "amount"
+                ],
+                "processing": [
+                    "net_deposit",
+                    "tax_deduction",
+                    "process_loop_count",
+                    "cursor",
+                    "temp_val",
+                    "conn"
+                ],
+                "outputs": [
+                    "operation_result"
+                ],
+                "map": {
+                    "in": [
+                        "username",
+                        "amount"
+                    ],
+                    "proc": [
+                        "net_deposit",
+                        "tax_deduction",
+                        "process_loop_count",
+                        "cursor",
+                        "temp_val",
+                        "conn"
+                    ],
+                    "out": [
+                        "operation_result"
+                    ]
+                }
+            }
+        ]
+    }
+]

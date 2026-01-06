@@ -82,6 +82,22 @@ Bu proje **"Self-Healing" (Kendi Kendini Onaran)** bir yapıya sahiptir:
 Bu dosyalar `/.gitignore` ile repoya dahil edilmemiştir. Amaç, her kullanıcının kendi yerel ortamında temiz bir başlangıç yapabilmesidir.
 
 
+## 📊 Veri Akış Analizi (Data Flow Analysis)
+
+Bu proje, kendi kaynak kodunu **otomatik olarak analiz eden** ve olası güvenlik/performans hatalarını raporlayan bir sisteme sahiptir.
+
+### 🚀 Nasıl Çalışır?
+Uygulama her başlatıldığında (`app.py`), arka planda analiz motoru çalışır ve aşağıdaki raporları oluşturur:
+
+1.  **data_flow.json**: Yazılımın tüm giriş/çıkış ve işlem değişkenlerinin teknik detaylarını içeren JSON dosyası.
+2.  **FINAL_REPORT.txt**: İnsan tarafından okunabilir, detaylı hata raporu.
+
+### ⚠️ Raporlanan Hata Türleri
+Analizör, kod içerisindeki **anomalileri** tespit eder ve şu etiketlerle raporlar:
+- **[KRİTİK HATA]**: Hesaplanan ancak kullanılmayan güvenlik (şifre, token) veya finansal (vergi, komisyon) verileri.
+- **[HATA]**: Gereksiz yere tanımlanmış ve sistem kaynağı tüketen değişkenler.
+- **[UYARI]**: Kod içerisinde çalışan ama hiçbir şeye etki etmeyen "Ölü Kod" (Dead Code) parçacıkları.
+
 ## 📂 Proje Yapısı
 
 - `app.py`: Ana uygulama ve grafik arayüz (GUI)

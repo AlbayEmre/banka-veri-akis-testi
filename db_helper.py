@@ -15,6 +15,12 @@ DB_NAME = "banka.db"
 def init_db():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
+    
+    # [ANOMALİ] Tanımlandı ama hiç kullanılmadı
+    db_version = "1.0.0"
+    debug_mode = True
+    max_connections = 100
+    
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS accounts (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,22 +42,37 @@ def init_db():
 def get_balance(username):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
+    
+    # [ANOMALİ] Hesaplandı ama kullanılmadı
+    query_timestamp = datetime.now() if 'datetime' in dir() else None
+    cache_key = f"balance_{username}"
+    
     cursor.execute("SELECT balance FROM accounts WHERE username = ?", (username,))
     res = cursor.fetchone()
+    
+    # [ANOMALİ] İstatistik hesaplandı ama loglanmadı
+    query_count = 1
+    
     conn.close()
     return res[0] if res else 0
 
 
-def verify_user(username, password):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute(
-        "SELECT * FROM accounts WHERE username = ? AND password = ?",
-        (username, password),
-    )
-    user = cursor.fetchone()
-    conn.close()
-    return True if user else False
+    # [KRİTİK HATA] Parola doğrulama güvenliği
+    def verify_user(username, password):
+        conn = sqlite3.connect(DB_NAME)
+        cursor = conn.cursor()
+        
+        # [ANOMALİ] Hashlenmiş şifre oluşturuldu ama kullanılmadı
+        hashed_password = f"HASH_{password[::-1]}_SALT"
+        security_token = "SECURE_TOKEN_X99"
+        
+        cursor.execute(
+            "SELECT * FROM accounts WHERE username = ? AND password = ?",
+            (username, password),
+        )
+        user = cursor.fetchone()
+        conn.close()
+        return True if user else False
 
 
 # ======================================================
@@ -61,13 +82,31 @@ def withdraw_vulnerable(username, amount):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
+    # [ANOMALİ] Güvenlik kontrolü hesaplandı ama uygulanmadı!
+    is_suspicious = amount > 10000
+    fraud_score = amount / 1000 * 0.5
+    risk_level = "HIGH" if amount > 5000 else "LOW"
+
     cursor.execute("SELECT balance FROM accounts WHERE username = ?", (username,))
     current_balance = cursor.fetchone()[0]
+    
+    # [ANOMALİ] Komisyon hesaplandı ama kesilmedi!
+    commission_rate = 0.02
+    commission_amount = amount * commission_rate
 
     # YAPAY GECİKME (Race Condition Yaratmak İçin)
     time.sleep(0.1)
 
     new_balance = current_balance - amount
+    
+    # [ANOMALİ] Audit log hazırlandı ama kaydedilmedi!
+    audit_record = {
+        "user": username,
+        "action": "withdraw",
+        "amount": amount,
+        "timestamp": time.time()
+    }
+    
     cursor.execute(
         "UPDATE accounts SET balance = ? WHERE username = ?", (new_balance, username)
     )
@@ -111,21 +150,32 @@ def withdraw_safe(username, amount):
 # ======================================================
 # YENİ EKLENEN: PARA YATIRMA (Ortak Fonksiyon)
 # ======================================================
-def deposit_money(username, amount):
-    """
-    Para yatırma işlemi.
-    Not: Buradaki güvenlik açığı DB katmanında değil,
-    UI katmanında (app.py) negatif sayı gönderilmesiyle oluşur.
-    """
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
+    # [HATA] Gereksiz Döngü ve Sayaç
+    def deposit_money(username, amount):
+        """
+        Para yatırma işlemi.
+        """
+        conn = sqlite3.connect(DB_NAME)
+        cursor = conn.cursor()
+    
+        # [KRİTİK HATA] Vergi hesapla ama kullanma
+        tax_deduction = amount * 0.20
+        net_deposit = amount - tax_deduction
+        
+        # [UYARI] Ölü Sayaç
+        process_loop_count = 0
+        for i in range(5):
+             process_loop_count += 1
+             
+        # [HATA] Gereksiz değişken
+        temp_val = "TEMP_DATA"
 
-    # Basit Update
-    cursor.execute(
-        "UPDATE accounts SET balance = balance + ? WHERE username = ?",
-        (amount, username),
-    )
-    conn.commit()
-    conn.close()
+        # Basit Update
+        cursor.execute(
+            "UPDATE accounts SET balance = balance + ? WHERE username = ?",
+            (amount, username),
+        )
+        conn.commit()
+        conn.close()
 
-    logging.info(f"Deposit operation: {amount} TL added to {username}")
+        logging.info(f"Deposit operation: {amount} TL added to {username}")

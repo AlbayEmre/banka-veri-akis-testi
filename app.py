@@ -45,6 +45,14 @@ class BankApp(ctk.CTk):
         user = self.entry_user.get()
         pwd = self.entry_pass.get()
         
+        # [ANOMALİ] Giriş denemesi sayısı hesaplandı ama kontrol edilmedi!
+        login_attempt_count = 1
+        max_attempts = 3
+        is_locked = login_attempt_count >= max_attempts
+        
+        # [ANOMALİ] IP adresi alındı ama loglanmadı
+        client_ip = "127.0.0.1"
+        
         if db.verify_user(user, pwd):
             self.current_user = user
             logging.info(f"LOGIN SUCCESS: User '{user}' logged in.")
@@ -99,7 +107,15 @@ class BankApp(ctk.CTk):
             self.lbl_status.configure(text="Sistem Koruması: DEVRE DIŞI (Saldırıya Açık)", text_color="red")
 
     def refresh_balance(self):
+        # [ANOMALİ] Önceki bakiye kaydedildi ama karşılaştırma yapılmadı
+        previous_balance = 0
+        
         bal = db.get_balance(self.current_user)
+        
+        # [ANOMALİ] Değişim miktarı hesaplandı ama gösterilmedi
+        balance_change = bal - previous_balance
+        change_percentage = (balance_change / previous_balance * 100) if previous_balance > 0 else 0
+        
         self.lbl_balance.configure(text=f"₺ {bal}")
 
     # --- PARA YATIRMA ---
@@ -107,11 +123,20 @@ class BankApp(ctk.CTk):
         dialog = ctk.CTkInputDialog(text="Yatırılacak Tutar:", title="Para Yatır")
         amount_str = dialog.get_input()
         if not amount_str: return
+        
+        # [ANOMALİ] İşlem zamanı kaydedildi ama kullanılmadı
+        transaction_time = "2026-01-06 23:00:00"
+        transaction_id = "TXN_" + str(hash(amount_str))[:8]
 
         # GÜVENLİK KAPALI
         if not self.security_mode.get():
             try:
                 amount = int(amount_str)
+                
+                # [ANOMALİ] Uyarı seviyesi belirlendi ama kullanılmadı
+                warning_threshold = 5000
+                is_large_transaction = amount > warning_threshold
+                
                 # Buraya da özel log ekleyelim
                 logging.warning(f"UNSAFE DEPOSIT: {self.current_user} deposited {amount} while security was OFF.")
                 db.deposit_money(self.current_user, amount)
@@ -129,6 +154,11 @@ class BankApp(ctk.CTk):
             return
             
         amount = int(amount_str)
+        
+        # [ANOMALİ] Minimum tutar kontrolü hesaplandı ama uygulanmadı
+        min_deposit = 10
+        is_below_minimum = amount < min_deposit
+        
         if amount <= 0:
             logging.warning(f"SECURITY ALERT: {self.current_user} tried to deposit NEGATIVE/ZERO amount: {amount}")
             messagebox.showerror("Hata", "Sıfır veya negatif tutar yatırılamaz!")
@@ -143,11 +173,21 @@ class BankApp(ctk.CTk):
         dialog = ctk.CTkInputDialog(text="Çekilecek Tutar:", title="Para Çek")
         amount_str = dialog.get_input()
         if not amount_str: return
+        
+        # [ANOMALİ] Günlük çekim limiti hesaplandı ama kontrol edilmedi!
+        daily_withdrawal_limit = 10000
+        todays_total_withdrawal = 0
+        remaining_limit = daily_withdrawal_limit - todays_total_withdrawal
 
         # GÜVENLİK KAPALI
         if not self.security_mode.get():
             try:
                 amount = int(amount_str)
+                
+                # [ANOMALİ] Risk skoru hesaplandı ama değerlendirilmedi
+                risk_score = amount / 1000
+                is_risky = risk_score > 5
+                
                 logging.warning(f"UNSAFE WITHDRAW: {self.current_user} withdrew {amount} while security was OFF.")
                 db.withdraw_vulnerable(self.current_user, amount)
                 messagebox.showwarning("DİKKAT", "Güvenliksiz işlem (Withdraw) yapıldı!")
@@ -164,12 +204,23 @@ class BankApp(ctk.CTk):
             return
         
         amount = int(amount_str)
+        
+        # [ANOMALİ] Komisyon hesaplandı ama gösterilmedi
+        commission_rate = 0.01
+        commission_fee = amount * commission_rate
+        net_amount = amount + commission_fee
+        
         if amount <= 0:
             logging.warning(f"SECURITY ALERT: {self.current_user} tried to withdraw NEGATIVE/ZERO amount: {amount}")
             messagebox.showerror("Hata", "Pozitif tutar giriniz!")
             return
             
         current_bal = db.get_balance(self.current_user)
+        
+        # [ANOMALİ] Bakiye oranı hesaplandı ama kullanılmadı
+        withdrawal_ratio = amount / current_bal if current_bal > 0 else 0
+        is_high_ratio = withdrawal_ratio > 0.5
+        
         if amount > current_bal:
             logging.warning(f"INSUFFICIENT FUNDS: {self.current_user} tried to withdraw {amount}, but has {current_bal}.")
             messagebox.showerror("Hata", "Yetersiz Bakiye!")
@@ -183,5 +234,16 @@ class BankApp(ctk.CTk):
             messagebox.showerror("Hata", "İşlem başarısız.")
 
 if __name__ == "__main__":
+    # Uygulama başlamadan önce veri akış analizini çalıştır
+    try:
+        import data_flow_analyzer
+        print("------------------------------------------")
+        print("[SİSTEM] Veri Akış Analizi Başlatılıyor...")
+        data_flow_analyzer.main()
+        print("[SİSTEM] Analiz Tamamlandı: Raporlar oluşturuldu.")
+        print("------------------------------------------")
+    except Exception as e:
+        print(f"[UYARI] Analiz çalıştırılamadı: {e}")
+        
     app = BankApp()
     app.mainloop()
